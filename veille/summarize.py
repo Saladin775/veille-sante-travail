@@ -28,7 +28,7 @@ def summarize(items: list[dict]) -> int:
         last_error = "clé API absente"
         return 0
     client = anthropic.Anthropic()
-    model = os.environ.get("VEILLE_MODEL", config.SUMMARY_MODEL)
+    model = os.environ.get("VEILLE_MODEL") or config.SUMMARY_MODEL
     done = 0
     for it in items:
         if it.get("summary") or done >= config.SUMMARY_MAX_PER_RUN:
