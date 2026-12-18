@@ -57,9 +57,15 @@ def main() -> None:
     ordered = sorted(items.values(), key=lambda i: (i["date"], i.get("fetched_at", "")), reverse=True)
     n = summarize.summarize(ordered)
     print(f"- résumés : {n} nouveaux")
+    report["résumés"] = summarize.last_error or f"{n} nouveaux"
 
     state["last_run"] = now
     state["report"] = report
+    pending = sum(1 for i in ordered if not i.get("summary"))
+    state["alerts"] = ([f"Résumés en échec : {summarize.last_error} ({pending} items sans résumé)."]
+                       if summarize.last_error else [])
+    state["alerts"] += [f"Source en erreur : {k}" for k, v in report.items()
+                        if v.startswith("ERREUR") and k not in ("judilibre", "anses")]
     DATA.parent.mkdir(exist_ok=True)
     DATA.write_text(json.dumps(ordered, ensure_ascii=False, indent=1), encoding="utf-8")
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")

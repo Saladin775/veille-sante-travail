@@ -15,10 +15,17 @@ N'invente rien : si le contenu fourni est trop maigre, résume seulement le titr
 Pour une décision de justice, indique la solution retenue et le principe posé."""
 
 
+last_error = None
+
+
 def summarize(items: list[dict]) -> int:
-    """Ajoute un champ `summary` aux items qui n'en ont pas. Renvoie le nombre de résumés faits."""
+    """Ajoute un champ `summary` aux items qui n'en ont pas. Renvoie le nombre de résumés faits.
+    En cas d'échec, `last_error` décrit la cause (affichée en bandeau sur le site)."""
+    global last_error
+    last_error = None
     if not (os.environ.get("ANTHROPIC_API_KEY") or os.environ.get("ANTHROPIC_AUTH_TOKEN")):
         print("  résumés : pas de clé API, étape ignorée")
+        last_error = "clé API absente"
         return 0
     client = anthropic.Anthropic()
     model = os.environ.get("VEILLE_MODEL", config.SUMMARY_MODEL)
@@ -38,6 +45,13 @@ def summarize(items: list[dict]) -> int:
             )
         except anthropic.APIStatusError as e:
             print(f"  résumé impossible ({e.status_code}) : {it['title'][:60]}")
+            last_error = {401: "clé API invalide ou expirée", 402: "crédit épuisé",
+                                    403: "clé API refusée"}.get(e.status_code, f"erreur API {e.status_code}")
+            if e.status_code in (401, 402, 403):
+                break
+            continue
+        except anthropic.APIConnectionError:
+            last_error = "API injoignable"
             continue
         if resp.stop_reason == "refusal":
             continue

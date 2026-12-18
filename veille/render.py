@@ -28,14 +28,14 @@ h2{font-size:14px;color:var(--muted);text-transform:uppercase;letter-spacing:.04
 article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0}
 article a{color:var(--fg);font-weight:600;text-decoration:none}article a:hover{color:var(--accent);text-decoration:underline}
 .meta{font-size:13px;color:var(--muted);margin-bottom:4px}.cat{color:var(--accent);font-weight:600}
-.sum{margin:6px 0 0;font-size:15px;white-space:pre-line}.empty{color:var(--muted);padding:40px 0;text-align:center}
+.sum{margin:6px 0 0;font-size:15px;white-space:pre-line}.alert{background:var(--card);border:1px solid #c0392b;border-left-width:4px;border-radius:8px;padding:8px 12px;margin:12px 0;font-size:14px}.empty{color:var(--muted);padding:40px 0;text-align:center}
 footer{font-size:12px;color:var(--muted);margin-top:40px}
 </style></head><body>
 <header><h1>Veille santé au travail</h1>
 <div class="bar" id="cats"></div>
 <div class="bar" style="margin-top:8px"><input type="search" id="q" placeholder="Rechercher (amiante, inaptitude, VLEP…)"></div>
 </header>
-<main><div id="list"></div><footer id="foot"></footer></main>
+<main><div id="alerts"></div><div id="list"></div><footer id="foot"></footer></main>
 <script>
 const ITEMS=__ITEMS__, CATS=__CATS__, STATE=__STATE__;
 let cat=null;
@@ -49,7 +49,7 @@ for(const i of xs){if(i.date!==last){h+=`<h2>${fmt(i.date)}</h2>`;last=i.date}
 h+=`<article><div class="meta"><span class="cat">${esc(i.category)}</span> · ${esc(i.source)}</div>
 <a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>${i.summary?`<p class="sum">${esc(i.summary)}</p>`:""}</article>`}
 $("#list").innerHTML=h||'<p class="empty">Aucun élément.</p>'}
-$("#q").oninput=draw;chips();draw();
+$("#alerts").innerHTML=(STATE.alerts||[]).map(a=>`<div class="alert">⚠️ ${esc(a)}</div>`).join("");$("#q").oninput=draw;chips();draw();
 $("#foot").textContent="Dernière mise à jour : "+new Date(STATE.last_run).toLocaleString("fr-FR")+" · "+ITEMS.length+" éléments · Résumés générés par IA : vérifier la source avant toute décision.";
 </script></body></html>"""
 
@@ -59,5 +59,5 @@ def render(items: list[dict], state: dict, out: Path) -> None:
     public = [{k: i.get(k) for k in ("title", "url", "date", "source", "category", "summary")} for i in items]
     dump = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
     page = (PAGE.replace("__ITEMS__", dump(public)).replace("__CATS__", dump(CATEGORIES))
-                .replace("__STATE__", dump({"last_run": state.get("last_run")})))
+                .replace("__STATE__", dump({"last_run": state.get("last_run"), "alerts": state.get("alerts", [])})))
     (out / "index.html").write_text(page, encoding="utf-8")
