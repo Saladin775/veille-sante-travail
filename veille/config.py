@@ -58,6 +58,14 @@ JORF_KEYWORDS = [
     "code du travail", "quatrième partie du code du travail", "partie réglementaire du code du travail",
     "fortes chaleurs", "travail de nuit", "travailleurs handicapés", "travailleurs saisonniers",
 ]
+# …ou si le corps du texte contient une de ces expressions (plus spécifiques, car un texte
+# peut concerner la médecine du travail sans le dire dans son titre, ex. décret DMP).
+JORF_BODY_KEYWORDS = [
+    "médecin du travail", "médecins du travail", "médecine du travail", "santé au travail",
+    "dossier médical en santé au travail", "service de prévention et de santé au travail",
+    "services de prévention et de santé au travail", "infirmier en santé au travail",
+    "maladie professionnelle", "maladies professionnelles", "accident du travail",
+]
 # …et seulement s'il est de cette nature…
 JORF_NATURES = {"LOI", "ORDONNANCE", "DECRET", "ARRETE", "CIRCULAIRE", "AVIS", "DECISION", "INSTRUCTION"}
 # …et ne contient aucun de ces mots (textes administratifs sans intérêt médical).
@@ -68,6 +76,8 @@ JORF_EXCLUDE = [
     "extension d'accord", "élargissement", "détachement", "agrément de la liste",
     "liste des personnes autorisées à exercer", "spécialités pharmaceutiques",
     "recrutement", "extension d'un accord", "dotations",
+    "brevet de technicien", "certificat de spécialisation", "diplôme", "baccalauréat", "certificat d'aptitude professionnelle",
+    "avis de vacance", "de finances", "organisation de la direction", "traitement automatisé de données à caractère personnel dénommé « sirh",
 ]
 
 # INRS : pas de flux RSS, on lit la page des actualités

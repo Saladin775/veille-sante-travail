@@ -138,8 +138,8 @@ def fetch_jorf(state: dict) -> list[dict]:
     listing = _get(DILA_JORF).text
     archives = sorted(set(re.findall(r'href="(JORF_\d{8}-\d{6}\.tar\.gz)"', listing)))
     last = state.get("jorf_last_archive")
-    if last is None:  # premier lancement : on ne prend que les 3 dernières archives
-        todo = archives[-3:]
+    if last is None:  # premier lancement : environ un mois d'archives
+        todo = archives[-30:]
     else:
         todo = [a for a in archives if a > last]
     items = []
@@ -178,9 +178,12 @@ def _parse_jorf_archive(blob: bytes) -> list[dict]:
     for cid, t in texts.items():
         if t["nature"] not in config.JORF_NATURES or t["date"] < recent:
             continue
-        if not matches(t["title"], config.JORF_KEYWORDS) or matches(t["title"], config.JORF_EXCLUDE):
+        if matches(t["title"], config.JORF_EXCLUDE):
             continue
         body = "\n".join(f"Article {n} : {b}" for n, b in articles.get(cid, []))
+        if not (matches(t["title"], config.JORF_KEYWORDS)
+                or matches(t["notice"] + " " + body, config.JORF_BODY_KEYWORDS)):
+            continue
         items.append(dict(id=f"jorf:{cid}", source="Journal officiel", category=config.REGLEMENTATION,
                           title=t["title"], url=f"https://www.legifrance.gouv.fr/jorf/id/{cid}",
                           date=t["date"], text=(t["notice"] + "\n" + body)[:12000],
