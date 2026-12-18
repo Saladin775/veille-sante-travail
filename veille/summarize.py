@@ -44,10 +44,13 @@ def summarize(items: list[dict]) -> int:
                 messages=[{"role": "user", "content": prompt}],
             )
         except anthropic.APIStatusError as e:
-            print(f"  résumé impossible ({e.status_code}) : {it['title'][:60]}")
+            msg = getattr(e, "message", str(e))
+            print(f"  résumé impossible ({e.status_code}) : {msg[:300]}")
             last_error = {401: "clé API invalide ou expirée", 402: "crédit épuisé",
                                     403: "clé API refusée"}.get(e.status_code, f"erreur API {e.status_code}")
-            if e.status_code in (401, 402, 403):
+            if "credit balance" in msg.lower():
+                last_error = "crédit épuisé ou paiement non finalisé"
+            if e.status_code in (401, 402, 403) or "credit balance" in msg.lower():
                 break
             continue
         except anthropic.APIConnectionError:
