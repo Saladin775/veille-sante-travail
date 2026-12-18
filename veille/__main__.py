@@ -1,0 +1,70 @@
+"""Lancement quotidien : python -m veille
+
+1. récupère les nouveautés de chaque source
+2. ajoute les nouvelles à data/items.json (sans doublon)
+3. résume les items qui n'ont pas encore de résumé
+4. régénère le site (site/index.html)
+"""
+from __future__ import annotations
+
+import json
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+
+from . import config, sources, summarize, render
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data" / "items.json"
+STATE = ROOT / "data" / "state.json"
+
+
+def load(path: Path, default):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else default
+
+
+def main() -> None:
+    items: dict[str, dict] = {i["id"]: i for i in load(DATA, [])}
+    state = load(STATE, {})
+    report = {}
+
+    jobs = [(f[0], (lambda f=f: sources.fetch_rss(*f))) for f in config.RSS_FEEDS]
+    jobs += [("pubmed", sources.fetch_pubmed),
+             ("jorf", lambda: sources.fetch_jorf(state)),
+             ("inrs", sources.fetch_inrs),
+             ("judilibre", sources.fetch_judilibre)]
+
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    for name, job in jobs:
+        try:
+            got = job()
+        except Exception as e:  # une source en panne ne bloque pas les autres
+            report[name] = f"ERREUR : {e}"[:200]
+            print(f"- {name} : {report[name]}")
+            continue
+        new = 0
+        for it in got:
+            if it["id"] not in items:
+                it["fetched_at"] = now
+                items[it["id"]] = it
+                new += 1
+        report[name] = f"{len(got)} lus, {new} nouveaux"
+        print(f"- {name} : {report[name]}")
+
+    # Conservation limitée dans le temps
+    cutoff = (date.today() - timedelta(days=config.KEEP_DAYS)).isoformat()
+    items = {k: v for k, v in items.items() if v["date"] >= cutoff}
+
+    ordered = sorted(items.values(), key=lambda i: (i["date"], i.get("fetched_at", "")), reverse=True)
+    n = summarize.summarize(ordered)
+    print(f"- résumés : {n} nouveaux")
+
+    state["last_run"] = now
+    state["report"] = report
+    DATA.parent.mkdir(exist_ok=True)
+    DATA.write_text(json.dumps(ordered, ensure_ascii=False, indent=1), encoding="utf-8")
+    STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
+    render.render(ordered, state, ROOT / "site")
+
+
+if __name__ == "__main__":
+    main()

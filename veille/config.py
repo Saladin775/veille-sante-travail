@@ -1,0 +1,85 @@
+"""Réglages de la veille : sources, catégories et filtres de pertinence.
+
+C'est le seul fichier à modifier pour ajouter une source ou ajuster les filtres.
+"""
+
+# Catégories affichées sur le site
+REGLEMENTATION = "Réglementation"
+JURISPRUDENCE = "Jurisprudence"
+RECOMMANDATIONS = "Recommandations et avis"
+ETUDES = "Études et données"
+
+# Flux RSS : (identifiant, nom affiché, catégorie, url, filtrer par mots-clés ?)
+RSS_FEEDS = [
+    ("anses", "ANSES", RECOMMANDATIONS, "https://www.anses.fr/fr/theme-sante-travail.rss", False),
+    ("spf-maladies-travail", "Santé publique France", ETUDES, "https://www.santepubliquefrance.fr/rss/1048", False),
+    ("spf-travailleurs", "Santé publique France", ETUDES, "https://www.santepubliquefrance.fr/rss/951", False),
+    ("spf-tms", "Santé publique France", ETUDES, "https://www.santepubliquefrance.fr/rss/1049", False),
+    ("spf-agents-physiques", "Santé publique France", ETUDES, "https://www.santepubliquefrance.fr/rss/1080", True),
+    ("spf-chimiques", "Santé publique France", ETUDES, "https://www.santepubliquefrance.fr/rss/1081", True),
+    ("spf-amiante", "Santé publique France", ETUDES, "https://www.santepubliquefrance.fr/rss/1073", False),
+    ("euosha-publications", "EU-OSHA", RECOMMANDATIONS, "https://osha.europa.eu/en/rss-feeds/latest/publications.xml", False),
+]
+
+# Requête PubMed : MeSH santé au travail, restreinte aux revues de référence
+# pour éviter des centaines d'articles par semaine.
+PUBMED_JOURNALS = [
+    "Occup Environ Med",
+    "Scand J Work Environ Health",
+    "Am J Ind Med",
+    "Int Arch Occup Environ Health",
+    "J Occup Health",
+    "Ann Work Expo Health",
+    "Occup Med (Lond)",
+    "J Occup Environ Med",
+    "Saf Health Work",
+    "Int J Occup Med Environ Health",
+]
+PUBMED_QUERY = (
+    "(" + " OR ".join(f'"{j}"[ta]' for j in PUBMED_JOURNALS) + ")"
+    " AND (journal article[pt] OR review[pt] OR systematic review[pt])"
+    " NOT (editorial[pt] OR letter[pt] OR comment[pt] OR erratum[pt])"
+)
+PUBMED_DAYS = 3  # fenêtre de recherche, en jours (chevauchement volontaire)
+
+# Journal officiel : un texte est retenu si son titre contient un de ces mots-clés…
+JORF_KEYWORDS = [
+    "santé au travail", "médecin du travail", "médecine du travail",
+    "prévention et de santé au travail", "services de santé au travail",
+    "accident du travail", "accidents du travail", "maladie professionnelle",
+    "maladies professionnelles", "risques professionnels", "risque professionnel",
+    "conditions de travail", "sécurité au travail", "santé et sécurité",
+    "exposition professionnelle", "expositions professionnelles", "travailleurs exposés",
+    "valeurs limites", "agents chimiques", "cancérogène", "mutagène", "reprotoxique",
+    "amiante", "rayonnements ionisants", "rayonnements optiques", "champs électromagnétiques",
+    "bruit", "vibrations", "équipements de protection", "pénibilité", "prévention des risques",
+    "inaptitude", "aptitude médicale", "suivi individuel de l'état de santé", "visite médicale",
+    "infirmier en santé au travail", "télétravail", "harcèlement", "risques psychosociaux",
+    "code du travail", "quatrième partie du code du travail", "partie réglementaire du code du travail",
+    "fortes chaleurs", "travail de nuit", "travailleurs handicapés", "travailleurs saisonniers",
+]
+# …et seulement s'il est de cette nature…
+JORF_NATURES = {"LOI", "ORDONNANCE", "DECRET", "ARRETE", "CIRCULAIRE", "AVIS", "DECISION", "INSTRUCTION"}
+# …et ne contient aucun de ces mots (textes administratifs sans intérêt médical).
+JORF_EXCLUDE = [
+    "portant nomination", "portant désignation", "nommant", "mettant fin aux fonctions",
+    "promotion", "tableau d'avancement", "concours", "examen professionnel", "jury",
+    "délégation de signature", "portant extension", "extension d'avenant", "extension d'un avenant",
+    "extension d'accord", "élargissement", "détachement", "agrément de la liste",
+    "liste des personnes autorisées à exercer", "spécialités pharmaceutiques",
+    "recrutement", "extension d'un accord", "dotations",
+]
+
+# INRS : pas de flux RSS, on lit la page des actualités
+INRS_URL = "https://www.inrs.fr/actualites.html"
+
+# Cour de cassation (Judilibre, via PISTE). Activé seulement si la clé est fournie.
+JUDILIBRE_CHAMBERS = ["soc", "civ2"]  # sociale ; 2e civile (AT/MP, faute inexcusable)
+JUDILIBRE_PUBLICATION = ["b"]          # arrêts publiés au Bulletin uniquement
+JUDILIBRE_CIV2_KEYWORDS = ["accident du travail", "maladie professionnelle", "faute inexcusable", "risques professionnels"]
+
+# Résumés par IA
+SUMMARY_MODEL = "claude-opus-5-5"
+SUMMARY_MAX_PER_RUN = 80  # garde-fou de coût
+KEEP_DAYS = 365
+RSS_MAX_AGE_DAYS = 45  # ignore les items plus anciens (évite l'historique au 1er lancement)           # durée de conservation des items

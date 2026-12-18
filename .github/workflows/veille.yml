@@ -1,0 +1,39 @@
+name: Veille quotidienne
+
+on:
+  schedule:
+    - cron: "0 5 * * *"   # tous les jours à 5 h UTC (6 h ou 7 h à Paris)
+  workflow_dispatch:       # bouton « Run workflow » pour lancer à la main
+
+permissions:
+  contents: write
+
+concurrency:
+  group: veille
+  cancel-in-progress: false
+
+jobs:
+  collecte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Collecte, résumés et génération du site
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          JUDILIBRE_KEY_ID: ${{ secrets.JUDILIBRE_KEY_ID }}
+          NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+          VEILLE_MODEL: ${{ vars.VEILLE_MODEL }}
+        run: python -m veille
+      - name: Enregistrer les nouveautés
+        run: |
+          git config user.name "veille-bot"
+          git config user.email "veille-bot@users.noreply.github.com"
+          git add data site
+          git diff --cached --quiet || git commit -m "Veille du $(date +%F)"
+          git push
