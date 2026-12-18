@@ -51,6 +51,24 @@ def matches(text: str, keywords: list[str]) -> bool:
 
 # ---------------------------------------------------------------- RSS
 
+def _parse_date(raw: str | None) -> str | None:
+    """Date RSS (RFC 822, ISO ou JJ/MM/AAAA) -> AAAA-MM-JJ, ou None si absente/illisible."""
+    if not raw or not raw.strip():
+        return None
+    raw = raw.strip()
+    try:
+        return parsedate_to_datetime(raw).date().isoformat()
+    except Exception:
+        pass
+    for fmt in ("%d/%m/%Y", "%Y-%m-%d", "%Y-%m-%dT%H:%M:%S%z"):
+        try:
+            return datetime.strptime(raw[:len(raw)], fmt).date().isoformat()
+        except ValueError:
+            continue
+    m = re.match(r"(\d{4}-\d{2}-\d{2})", raw)
+    return m.group(1) if m else None
+
+
 def fetch_rss(feed_id, name, category, url, use_filter) -> list[dict]:
     root = etree.fromstring(_get(url).content, etree.XMLParser(recover=True))
     if root is None:
@@ -62,17 +80,18 @@ def fetch_rss(feed_id, name, category, url, use_filter) -> list[dict]:
     for it in root.iter("item"):
         t = it.find("title")
         title = _clean("".join(t.itertext())) if t is not None else ""
-        link = (it.findtext("link") or "").strip()
+        link = (it.findtext("link") or "").strip().replace("/index.php/", "/")
         desc = _clean(it.findtext("description"))
         if not title or not link:
             continue
         if use_filter and not matches(title + " " + desc, config.JORF_KEYWORDS + ["travail", "professionnel"]):
             continue
+        # Sans date de publication, on ignore l'item : ce sont surtout des pages de rubrique
+        # ou d'anciens contenus remis en ligne, pas de l'actualité.
         d = it.findtext("pubDate") or it.findtext("{http://purl.org/dc/elements/1.1/}date")
-        try:
-            d = parsedate_to_datetime(d).date().isoformat()
-        except Exception:
-            d = date.today().isoformat()
+        d = _parse_date(d)
+        if d is None:
+            continue
         if d < cutoff:
             continue
         items.append(dict(id=link, source=name, category=category,
