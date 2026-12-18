@@ -37,3 +37,19 @@ jobs:
           git add data site
           git diff --cached --quiet || git commit -m "Veille du $(date +%F)"
           git push
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  publication:
+    needs: collecte
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@v4
