@@ -1,20 +1,27 @@
 {
- "jorf_last_archive": "JORF_20261217-214803.tar.gz",
- "last_run": "2026-12-18T01:08:36+00:00",
+ "jorf_last_archive": "JORF_20261218-030832.tar.gz",
+ "last_run": "2026-12-18T05:33:43+00:00",
  "report": {
   "anses": "ERREUR : réponse non RSS (probablement une page anti-robot)",
-  "spf-maladies-travail": "2 lus, 0 nouveaux",
-  "spf-travailleurs": "3 lus, 0 nouveaux",
-  "spf-tms": "1 lus, 0 nouveaux",
-  "spf-agents-physiques": "0 lus, 0 nouveaux",
-  "spf-chimiques": "1 lus, 0 nouveaux",
-  "spf-amiante": "5 lus, 0 nouveaux",
+  "spf-maladies-travail": "ERREUR : 403 Client Error: Forbidden for url: https://www.santepubliquefrance.fr/rss/1048",
+  "spf-travailleurs": "ERREUR : 403 Client Error: Forbidden for url: https://www.santepubliquefrance.fr/rss/951",
+  "spf-tms": "ERREUR : 403 Client Error: Forbidden for url: https://www.santepubliquefrance.fr/rss/1049",
+  "spf-agents-physiques": "ERREUR : 403 Client Error: Forbidden for url: https://www.santepubliquefrance.fr/rss/1080",
+  "spf-chimiques": "ERREUR : 403 Client Error: Forbidden for url: https://www.santepubliquefrance.fr/rss/1081",
+  "spf-amiante": "ERREUR : 403 Client Error: Forbidden for url: https://www.santepubliquefrance.fr/rss/1073",
   "euosha-publications": "10 lus, 0 nouveaux",
-  "pubmed": "18 lus, 0 nouveaux",
-  "jorf": "15 lus, 6 nouveaux",
+  "pubmed": "12 lus, 0 nouveaux",
+  "jorf": "0 lus, 0 nouveaux",
   "inrs": "9 lus, 0 nouveaux",
   "judilibre": "ERREUR : clé PISTE absente (JUDILIBRE_KEY_ID) : source désactivée",
-  "résumés": "6 nouveaux"
+  "résumés": "0 nouveaux"
  },
- "alerts": []
+ "alerts": [
+  "Source en erreur : spf-maladies-travail",
+  "Source en erreur : spf-travailleurs",
+  "Source en erreur : spf-tms",
+  "Source en erreur : spf-agents-physiques",
+  "Source en erreur : spf-chimiques",
+  "Source en erreur : spf-amiante"
+ ]
 }
