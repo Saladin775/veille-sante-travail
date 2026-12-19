@@ -1,5 +1,27 @@
 [
  {
+  "id": "pubmed:43209096",
+  "source": "PubMed · J Occup Health",
+  "category": "Études et données",
+  "title": "Psychosocial working conditions and mental health among teachers in Japan: a 14-year open-cohort study.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43209096/",
+  "date": "2026-12-19",
+  "text": "OBJECTIVE : We compared teachers' psychosocial working conditions with national workforce benchmarks and examined 14-year trends in working conditions and mental health. METHODS : Annual occupational stress surveys (2010-2023) of Nagoya municipal school teachers yielded an open cohort of 11,561 elementary and junior high school teachers (72,322 person-year observations). Six indicators were compared with sex-specific national workforce and education-sector references in 2023. Temporal trends and associations of mental health scores with subsequent-year survey participation were examined using linear mixed-effects models adjusted for age, sex, and school type. RESULTS : Quantitative job demands exceeded both references in all four groups, whereas workplace support and meaningfulness of work were generally more favorable. Job control was less favorable and stress response higher among junior high school women relative to the education sector. From 2010 to 2023, job demands decreased (β/year -0.030), job control (0.044), supervisor support (0.048), and coworker support (0.027) increased, and meaningfulness of work declined slightly (-0.005). Stress response (-0.194, 95% CI -0.221 to -0.166) and K6 psychological distress (-0.039, -0.047 to -0.030) decreased. Adjusted mean differences in mental health scores by subsequent-year participation were close to zero. CONCLUSIONS : Despite high demands, teachers generally reported favorable resources. Mental health indicators improved among respondents over 14 years, although selective participation and the healthy worker survivor effect cannot be excluded.",
+  "fetched_at": "2026-12-19T05:27:36+00:00",
+  "summary": "Cohorte ouverte de 11 561 enseignants de Nagoya (2010-2023, 72 322 observations) : la charge de travail dépasse les références nationales, mais soutien et sens du travail sont plus favorables. Sur 14 ans, la détresse psychologique (K6) et la réponse au stress diminuent, sans exclure un effet travailleur sain. Pour la pratique : chez les enseignants, surveiller la charge, notamment chez les enseignantes de collège (stress plus élevé)."
+ },
+ {
+  "id": "inrs:https://www.inrs.fr/actualites/bulletin-juridique-novembre-INRS-2026.html",
+  "source": "INRS",
+  "category": "Recommandations et avis",
+  "title": "Présentation du bulletin d’actualité juridique de novembre 2026",
+  "url": "https://www.inrs.fr/actualites/bulletin-juridique-novembre-INRS-2026.html",
+  "date": "2026-12-18",
+  "text": "Présentation du bulletin d’actualité juridique de novembre 2026 Chaque mois, l’INRS propose dans un bulletin téléchargeable une sélection de textes officiels intéressant la prévention des risques professionnels parus récemment en France et en Europe. Le bulletin numéro 11 de novembre 2026 est disponible.",
+  "fetched_at": "2026-12-19T05:27:36+00:00",
+  "summary": "L'INRS annonce la parution de son bulletin mensuel d'actualité juridique n° 11 (novembre 2026), qui sélectionne les textes officiels français et européens récents intéressant la prévention des risques professionnels. (contenu non disponible)"
+ },
+ {
   "id": "pubmed:43204832",
   "source": "PubMed · J Occup Environ Med",
   "category": "Études et données",
@@ -196,6 +218,39 @@
   "text": "OBJECTIVES : This study quantified temporal trends of pneumoconiosis disease burden in China and assessed policies impacts via interrupted time series (ITS) analysis, based on data from the Global Burden of Disease (GBD) study. MATERIAL AND METHODS : The authors extracted data on incidence, prevalence, mortality, and disability-adjusted life years (DALYs) for occupational pneumoconiosis in China from the GBD 2023 database. Age-standardized rates (ASR) were analyzed using ITS, with 3 policy intervention points (2003 Law on Occupational Disease Prevention and Control, 2012 Three Simultaneities Interim Measures, 2019 Pneumoconiosis Prevention Action Plan). Segmented regression models evaluated immediate level changes and trend shifts in ASRs post-intervention. RESULTS : From 1990 to 2023, the number of burdens increased, but all ASRs showed a gradual decline. The ITS analysis revealed that the 2003 law significantly accelerated the downward trends in age-standardized incidence rate (ASIR), age-standardized prevalence rate (ASPR), age-standardized mortality rate (ASMR), and age-standardized DALY rate (ASDR). The 2012 regulation further strengthened the declining trends in ASIR and ASPR, but attenuated the downward trends in ASDR and ASMR. The 2019 Action Plan only produced a statistically significant immediate reduction in ASMR, with no significant acceleration in all trends. CONCLUSIONS : The 3 phase policy interventions implemented in China have achieved phased outcomes in the control of occupational pneumoconiosis. However, the most recent policy has not yet significantly accelerated the decline in ASR indicators of GBD. Future efforts should prioritize strengthening policy implementation and oversight to enhance the effectiveness of interventions. Int J Occup Med Environ Health. 2026;39(6).",
   "fetched_at": "2026-12-18T00:37:00+00:00",
   "summary": "Analyse en séries temporelles interrompues (GBD 2023, Chine, 1990-2023) : les effectifs de pneumoconioses augmentent mais tous les taux standardisés baissent. La loi de 2003 accélère la baisse de l'incidence, de la prévalence, de la mortalité et des DALYs. Les mesures de 2012 renforcent la baisse de l'incidence et de la prévalence, mais freinent celle de la mortalité et des DALYs. Le plan 2019 réduit seulement la mortalité de façon immédiate. Pour la pratique : impact direct limité, mais l'étude rappelle que l'efficacité de la prévention des pneumoconioses repose sur l'application effective et le contrôle des mesures réglementaires."
+ },
+ {
+  "id": "https://www.santepubliquefrance.fr/regions-et-territoires/antilles/enquetesetudes/enquete-kannari-2-de-sante-publique-france-exposition-de-la-population-antillaise-au-chlordecone-et",
+  "source": "Santé publique France",
+  "category": "Études et données",
+  "title": "Enquête Kannari 2 de Santé publique France : exposition de la population antillaise au chlordécone et à d’autres polluants. Questionnaire infirmier",
+  "url": "https://www.santepubliquefrance.fr/regions-et-territoires/antilles/enquetesetudes/enquete-kannari-2-de-sante-publique-france-exposition-de-la-population-antillaise-au-chlordecone-et",
+  "date": "2026-12-17",
+  "text": "L’enquête Kannari 2 menée en 2024 vise à fournir une nouvelle estimation de l’exposition des adultes dix ans après Kannari 1, en incluant des groupes vulnérables. Les 3 questionnaires de Kannari 2 de Santé publique France 2024 (enquêteur, contact et recrutement, infirmier) sont des questionnaires administrés en face-à-face par des enquêteurs et des infirmiers. Une phase contact était prévue pour vérifier si la personne répondante était bien la personne tirée au sort et si la personne était bien dans le champ d’âge de l’enquête (plus de 18 ans). Les questionnaires sont présentés dans leur intégralité : ils reprennent les consignes indiquées à l’écran ainsi que les conditions des questions.",
+  "fetched_at": "2026-12-19T05:27:36+00:00",
+  "summary": "Santé publique France publie le questionnaire infirmier de l'enquête Kannari 2. Menée en 2024 aux Antilles, dix ans après Kannari 1, l'enquête réestime l'exposition des adultes de plus de 18 ans au chlordécone et à d'autres polluants, en incluant des groupes vulnérables. Les trois questionnaires (enquêteur, contact/recrutement, infirmier) étaient administrés en face-à-face. Ils sont publiés en intégralité, avec les consignes et les conditions des questions."
+ },
+ {
+  "id": "https://www.santepubliquefrance.fr/regions-et-territoires/antilles/enquetesetudes/enquete-kannari-2-de-sante-publique-france-1",
+  "source": "Santé publique France",
+  "category": "Études et données",
+  "title": "Enquête Kannari 2 de Santé publique France : exposition de la population antillaise au chlordécone et à d’autres polluants. Questionnaire enquêteur",
+  "url": "https://www.santepubliquefrance.fr/regions-et-territoires/antilles/enquetesetudes/enquete-kannari-2-de-sante-publique-france-1",
+  "date": "2026-12-17",
+  "text": "L’enquête Kannari 2 menée en 2024 vise à fournir une nouvelle estimation de l’exposition des adultes dix ans après Kannari 1, en incluant des groupes vulnérables. Les 3 questionnaires de Kannari 2 de Santé publique France 2024 (enquêteur, contact et recrutement, infirmier) sont des questionnaires administrés en face-à-face par des enquêteurs et des infirmiers. Une phase contact était prévue pour vérifier si la personne répondante était bien la personne tirée au sort et si la personne était bien dans le champ d’âge de l’enquête (plus de 18 ans). Les questionnaires sont présentés dans leur intégralité : ils reprennent les consignes indiquées à l’écran ainsi que les conditions des questions.",
+  "fetched_at": "2026-12-19T05:27:36+00:00",
+  "summary": "Santé publique France publie les questionnaires de l'enquête Kannari 2 (2024). Celle-ci réestime l'exposition des adultes antillais au chlordécone et à d'autres polluants, dix ans après Kannari 1, en incluant des groupes vulnérables. Trois questionnaires, administrés en face-à-face par des enquêteurs et des infirmiers, sont présentés en intégralité : enquêteur, contact et recrutement, infirmier. La phase contact vérifie l'identité de la personne tirée au sort et son âge (plus de 18 ans). Aucun résultat d'exposition n'est encore communiqué."
+ },
+ {
+  "id": "https://www.santepubliquefrance.fr/regions-et-territoires/antilles/enquetesetudes/enquete-kannari-2-de-sante-publique-france-0",
+  "source": "Santé publique France",
+  "category": "Études et données",
+  "title": "Enquête Kannari 2 de Santé publique France : exposition de la population antillaise au chlordécone et à d’autres polluants. Questionnaire contact et recrutement",
+  "url": "https://www.santepubliquefrance.fr/regions-et-territoires/antilles/enquetesetudes/enquete-kannari-2-de-sante-publique-france-0",
+  "date": "2026-12-17",
+  "text": "L’enquête Kannari 2 menée en 2024 vise à fournir une nouvelle estimation de l’exposition des adultes dix ans après Kannari 1, en incluant des groupes vulnérables. Les 3 questionnaires de Kannari 2 de Santé publique France 2024 (enquêteur, contact et recrutement, infirmier) sont des questionnaires administrés en face-à-face par des enquêteurs et des infirmiers. Une phase contact était prévue pour vérifier si la personne répondante était bien la personne tirée au sort et si la personne était bien dans le champ d’âge de l’enquête (plus de 18 ans). Les questionnaires sont présentés dans leur intégralité : ils reprennent les consignes indiquées à l’écran ainsi que les conditions des questions.",
+  "fetched_at": "2026-12-19T05:27:36+00:00",
+  "summary": "Santé publique France publie le questionnaire « contact et recrutement » de l'enquête Kannari 2 (2024). Cette enquête réestime l'exposition des adultes antillais au chlordécone et à d'autres polluants, dix ans après Kannari 1, en incluant des groupes vulnérables. La phase contact, en face-à-face, vérifie l'identité de la personne tirée au sort et son âge (plus de 18 ans). Document méthodologique, sans résultats d'exposition."
  },
  {
   "id": "inrs:https://www.inrs.fr/actualites/enseignement-superieur-partenariat-INRS.html",
