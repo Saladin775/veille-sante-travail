@@ -30,6 +30,7 @@ def main() -> None:
     jobs = [(f[0], (lambda f=f: sources.fetch_rss(*f))) for f in config.RSS_FEEDS]
     jobs += [("pubmed", sources.fetch_pubmed),
              ("jorf", lambda: sources.fetch_jorf(state)),
+             ("euosha", sources.fetch_euosha),
              ("inrs", sources.fetch_inrs),
              ("judilibre", sources.fetch_judilibre)]
 
@@ -49,6 +50,18 @@ def main() -> None:
                 new += 1
         report[name] = f"{len(got)} lus, {new} nouveaux"
         print(f"- {name} : {report[name]}")
+
+    # PubMed : les items enregistrés avant le 19/12/2026 portaient la date de collecte au lieu
+    # de leur date de mise en ligne. On la corrige une fois pour toutes.
+    old = [k.split(":", 1)[1] for k, v in items.items() if k.startswith("pubmed:") and not v.get("date_ok")]
+    if old:
+        try:
+            for pmid, d in sources.pubmed_dates(old).items():
+                items[f"pubmed:{pmid}"].update(date=d, date_ok=True)
+        except Exception as e:
+            print(f"- correction des dates PubMed impossible : {e}")
+    # Errata PubMed déjà enregistrés
+    items = {k: v for k, v in items.items() if not (k.startswith("pubmed:") and sources._is_erratum(v["title"]))}
 
     # Conservation limitée dans le temps
     cutoff = (date.today() - timedelta(days=config.KEEP_DAYS)).isoformat()

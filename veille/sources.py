@@ -11,6 +11,7 @@ import json
 import os
 import re
 import tarfile
+import time
 import unicodedata
 from datetime import date, datetime, timedelta
 from email.utils import parsedate_to_datetime
@@ -25,10 +26,24 @@ UA = "veille-medecine-travail/1.0 (agregateur personnel de sources officielles)"
 TIMEOUT = 60
 
 
+RETRY_STATUS = {403, 429, 500, 502, 503, 504}
+RETRY_WAIT = (10, 30)  # secondes entre deux essais
+
+
 def _get(url: str, **kw) -> requests.Response:
-    r = requests.get(url, headers={"User-Agent": UA}, timeout=TIMEOUT, **kw)
-    r.raise_for_status()
-    return r
+    """GET avec nouvel essai : certains sites (ex. Santé publique France) renvoient
+    parfois un refus ou une erreur passagère qui disparaît quelques secondes plus tard."""
+    for wait in (*RETRY_WAIT, None):
+        try:
+            r = requests.get(url, headers={"User-Agent": UA}, timeout=TIMEOUT, **kw)
+            if r.status_code not in RETRY_STATUS or wait is None:
+                r.raise_for_status()
+                return r
+        except (requests.ConnectionError, requests.Timeout):
+            if wait is None:
+                raise
+        time.sleep(wait)
+    raise RuntimeError("inaccessible")  # jamais atteint
 
 
 def _clean(html_or_text: str | None) -> str:
@@ -104,6 +119,41 @@ def fetch_rss(feed_id, name, category, url, use_filter) -> list[dict]:
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/"
 
 
+def _pubmed_date(art) -> str | None:
+    """Date de mise en ligne sur PubMed (celle qui sert à la recherche « edat »)."""
+    for status in ("entrez", "pubmed"):
+        d = art.find(f".//PubmedData/History/PubMedPubDate[@PubStatus='{status}']")
+        if d is not None:
+            try:
+                return date(int(d.findtext("Year")), int(d.findtext("Month")), int(d.findtext("Day"))).isoformat()
+            except (TypeError, ValueError):
+                continue
+    return None
+
+
+def _is_erratum(title: str) -> bool:
+    t = title.lower()
+    return bool(re.search(r"\b(erratum|corrigendum|retraction)\b", t)) or t.startswith(("correction to", "correction:"))
+
+
+def _pubmed_efetch(ids: list[str]):
+    params = dict(db="pubmed", id=",".join(ids), retmode="xml")
+    if os.environ.get("NCBI_API_KEY"):
+        params["api_key"] = os.environ["NCBI_API_KEY"]
+    return etree.fromstring(_get(EUTILS + "efetch.fcgi", params=params).content)
+
+
+def pubmed_dates(pmids: list[str]) -> dict[str, str]:
+    """PMID -> date de mise en ligne, pour corriger les items déjà enregistrés."""
+    out = {}
+    for k in range(0, len(pmids), 200):
+        for art in _pubmed_efetch(pmids[k:k + 200]).iter("PubmedArticle"):
+            d = _pubmed_date(art)
+            if d:
+                out[art.findtext(".//PMID")] = d
+    return out
+
+
 def fetch_pubmed() -> list[dict]:
     params = dict(db="pubmed", term=config.PUBMED_QUERY, reldate=config.PUBMED_DAYS,
                   datetype="edat", retmode="json", retmax=200)
@@ -112,20 +162,69 @@ def fetch_pubmed() -> list[dict]:
     ids = _get(EUTILS + "esearch.fcgi", params=params).json()["esearchresult"]["idlist"]
     if not ids:
         return []
-    xml = _get(EUTILS + "efetch.fcgi", params=dict(db="pubmed", id=",".join(ids), retmode="xml")).content
-    root = etree.fromstring(xml)
     items = []
-    for art in root.iter("PubmedArticle"):
+    for art in _pubmed_efetch(ids).iter("PubmedArticle"):
         pmid = art.findtext(".//PMID")
         title = _clean(etree.tostring(art.find(".//ArticleTitle"), encoding="unicode", method="text"))
+        if _is_erratum(title):
+            continue
         journal = art.findtext(".//ISOAbbreviation") or art.findtext(".//Journal/Title") or ""
         abstract = " ".join(
             ((a.get("Label") + " : ") if a.get("Label") else "") + "".join(a.itertext())
             for a in art.iter("AbstractText"))
         items.append(dict(id=f"pubmed:{pmid}", source=f"PubMed · {journal}", category=config.ETUDES,
                           title=title, url=f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
-                          date=date.today().isoformat(), text=abstract[:8000]))
+                          date=_pubmed_date(art) or date.today().isoformat(), date_ok=True,
+                          text=abstract[:8000]))
     return items
+
+
+# ---------------------------------------------------------------- EU-OSHA
+# Le flux RSS « publications » d'EU-OSHA répète la même publication 10 fois
+# (constaté en décembre 2026) : on lit la page des publications à la place.
+
+def fetch_euosha() -> list[dict]:
+    soup = BeautifulSoup(_get(config.EUOSHA_URL).text, "lxml")
+    cutoff = (date.today() - timedelta(days=config.RSS_MAX_AGE_DAYS)).isoformat()
+    found: dict[str, dict] = {}
+    for t in soup.select("time[datetime]"):
+        # Remonte jusqu'au bloc qui contient la date et les liens d'une seule publication
+        node, links = t, []
+        for _ in range(5):
+            node = node.parent
+            if node is None:
+                break
+            links = [a for a in node.select('a[href^="/en/publications/"]') if a["href"].count("/") == 3]
+            hrefs = {a["href"] for a in links}
+            if len(hrefs) > 1:
+                links = []
+                break
+            if hrefs:
+                break
+        if not links:
+            continue
+        d = t["datetime"][:10]
+        if d < cutoff:
+            continue
+        ok = lambda c: c and c not in ("Go to home page", "See more") and not c.endswith("…") and not c.startswith("cover of")
+        # Titre : texte d'un lien en priorité, sinon texte alternatif de la couverture
+        candidates = ([c for c in (a.get_text(" ", strip=True) for a in node.select("a")) if ok(c)]
+                      or [c for c in (img.get("alt", "") for img in node.select("img")) if ok(c)])
+        url = "https://osha.europa.eu" + links[0]["href"]
+        if url in found or not candidates:
+            continue
+        found[url] = dict(id=url, source="EU-OSHA", category=config.RECOMMANDATIONS,
+                          title=max(candidates, key=len), url=url, date=d, text="")
+    for it in found.values():  # texte de présentation, pour le résumé
+        try:
+            page = BeautifulSoup(_get(it["url"]).text, "lxml")
+            meta = page.find("meta", attrs={"name": "description"}) or page.find("meta", attrs={"property": "og:description"})
+            body = page.select_one(".field--name-body, .publication-body, main")
+            it["text"] = ((meta.get("content", "") if meta else "") + " " +
+                          (body.get_text(" ", strip=True)[:4000] if body else "")).strip()
+        except Exception:
+            pass
+    return list(found.values())
 
 
 # ---------------------------------------------------------------- Journal officiel

@@ -18,8 +18,10 @@ RSS_FEEDS = [
     ("spf-agents-physiques", "Santé publique France", ETUDES, "https://www.santepubliquefrance.fr/rss/1080", True),
     ("spf-chimiques", "Santé publique France", ETUDES, "https://www.santepubliquefrance.fr/rss/1081", True),
     ("spf-amiante", "Santé publique France", ETUDES, "https://www.santepubliquefrance.fr/rss/1073", False),
-    ("euosha-publications", "EU-OSHA", RECOMMANDATIONS, "https://osha.europa.eu/en/rss-feeds/latest/publications.xml", False),
 ]
+
+# EU-OSHA : page des publications (le flux RSS est défectueux)
+EUOSHA_URL = "https://osha.europa.eu/en/publications"
 
 # Requête PubMed : MeSH santé au travail, restreinte aux revues de référence
 # pour éviter des centaines d'articles par semaine.
@@ -38,7 +40,7 @@ PUBMED_JOURNALS = [
 PUBMED_QUERY = (
     "(" + " OR ".join(f'"{j}"[ta]' for j in PUBMED_JOURNALS) + ")"
     " AND (journal article[pt] OR review[pt] OR systematic review[pt])"
-    " NOT (editorial[pt] OR letter[pt] OR comment[pt] OR erratum[pt])"
+    ' NOT (editorial[pt] OR letter[pt] OR comment[pt] OR "published erratum"[pt] OR "retraction of publication"[pt])'
 )
 PUBMED_DAYS = 3  # fenêtre de recherche, en jours (chevauchement volontaire)
 
