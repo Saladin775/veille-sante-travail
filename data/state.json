@@ -1,20 +1,20 @@
 {
- "jorf_last_archive": "JORF_20261219-014638.tar.gz",
- "last_run": "2026-12-19T05:27:36+00:00",
+ "jorf_last_archive": "JORF_20261220-003147.tar.gz",
+ "last_run": "2026-12-20T05:27:40+00:00",
  "report": {
   "anses": "ERREUR : réponse non RSS (probablement une page anti-robot)",
-  "spf-maladies-travail": "5 lus, 3 nouveaux",
+  "spf-maladies-travail": "5 lus, 0 nouveaux",
   "spf-travailleurs": "2 lus, 0 nouveaux",
   "spf-tms": "1 lus, 0 nouveaux",
   "spf-agents-physiques": "0 lus, 0 nouveaux",
   "spf-chimiques": "1 lus, 0 nouveaux",
   "spf-amiante": "5 lus, 0 nouveaux",
-  "euosha-publications": "10 lus, 0 nouveaux",
-  "pubmed": "8 lus, 1 nouveaux",
-  "jorf": "0 lus, 0 nouveaux",
-  "inrs": "8 lus, 1 nouveaux",
+  "pubmed": "5 lus, 0 nouveaux",
+  "jorf": "1 lus, 1 nouveaux",
+  "euosha": "6 lus, 6 nouveaux",
+  "inrs": "8 lus, 0 nouveaux",
   "judilibre": "ERREUR : clé PISTE absente (JUDILIBRE_KEY_ID) : source désactivée",
-  "résumés": "5 nouveaux"
+  "résumés": "7 nouveaux"
  },
  "alerts": []
 }
