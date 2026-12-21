@@ -229,31 +229,35 @@ def fetch_euosha() -> list[dict]:
 
 # ---------------------------------------------------------------- Journal officiel
 
-DILA_JORF = "https://echanges.dila.gouv.fr/OPENDATA/JORF/"
+DILA = "https://echanges.dila.gouv.fr/OPENDATA/"
 
 
-def fetch_jorf(state: dict) -> list[dict]:
-    """Télécharge les archives quotidiennes du JO pas encore traitées et filtre les textes."""
-    listing = _get(DILA_JORF).text
-    archives = sorted(set(re.findall(r'href="(JORF_\d{8}-\d{6}\.tar\.gz)"', listing)))
-    last = state.get("jorf_last_archive")
-    if last is None:  # premier lancement : environ un mois d'archives
-        todo = archives[-30:]
-    else:
-        todo = [a for a in archives if a > last]
+def _dila_archives(fonds: str, state: dict, key: str, first: int, parse) -> list[dict]:
+    """Archives quotidiennes d'un fonds open data DILA pas encore traitées.
+    Si le serveur coupe en cours de route, on garde ce qui a été lu et l'état
+    n'avance que jusqu'à la dernière archive lue : la suite est reprise au passage suivant."""
+    base = DILA + fonds + "/"
+    archives = sorted(set(re.findall(rf'href="({fonds}_\d{{8}}-\d{{6}}\.tar\.gz)"', _get(base).text)))
+    last = state.get(key)
+    todo = archives[-first:] if last is None else [a for a in archives if a > last]
     items = []
     for name in todo:
         try:
-            items += _parse_jorf_archive(_get(DILA_JORF + name).content)
+            items += parse(_get(base + name).content)
+            # une même décision peut revenir dans plusieurs archives (mise à jour) : on garde la dernière
+            items = list({i["id"]: i for i in items}.values())
         except Exception as e:
-            # Serveur DILA indisponible : on garde ce qui a déjà été lu ; les archives
-            # suivantes seront reprises au prochain passage (état non avancé).
             if not items and name == todo[0]:
                 raise
-            print(f"- jorf : arrêt sur {name} ({e}), reprise au prochain passage")
+            print(f"- {fonds} : arrêt sur {name} ({e}), reprise au prochain passage")
             break
-        state["jorf_last_archive"] = name
+        state[key] = name
     return items
+
+
+def fetch_jorf(state: dict) -> list[dict]:
+    """Journal officiel : premier lancement = environ un mois d'archives."""
+    return _dila_archives("JORF", state, "jorf_last_archive", 30, _parse_jorf_archive)
 
 
 def _parse_jorf_archive(blob: bytes) -> list[dict]:
@@ -296,6 +300,60 @@ def _parse_jorf_archive(blob: bytes) -> list[dict]:
                           date=t["date"], text=(t["notice"] + "\n" + body)[:12000],
                           extra=t["ministere"]))
     return items
+
+
+# ---------------------------------------------------------------- Jurisprudence (open data DILA, sans clé)
+# CASS : arrêts de la Cour de cassation publiés au Bulletin.
+# JADE : Conseil d'État et cours administratives d'appel ; on ne garde que les décisions
+#        publiées ou mentionnées au recueil Lebon (les inédites sont ~130 par jour).
+
+def _xml_text(r, tag: str) -> str:
+    e = r.find(".//" + tag)
+    return _clean(etree.tostring(e, encoding="unicode")) if e is not None else ""
+
+
+def _parse_juri_archive(blob: bytes, fonds: str) -> list[dict]:
+    recent = (date.today() - timedelta(days=config.JURI_MAX_AGE_DAYS)).isoformat()
+    items = []
+    with tarfile.open(fileobj=io.BytesIO(blob), mode="r:gz") as tar:
+        for m in tar:
+            if not (m.isfile() and m.name.endswith(".xml")):
+                continue
+            if fonds == "JADE" and "/publie/" not in m.name:
+                continue
+            r = etree.fromstring(tar.extractfile(m).read())
+            d = r.findtext(".//DATE_DEC") or ""
+            if d < recent:
+                continue
+            sommaire = _xml_text(r, "SOMMAIRE")
+            body = _xml_text(r, "CONTENU")
+            if fonds == "CASS":
+                chambre = (r.findtext(".//FORMATION") or "").upper()
+                rules = config.CASS_CHAMBRES.get(chambre)
+                if rules is None:
+                    continue
+                kw_sommaire, kw_corps = rules
+                if not (matches(sommaire, kw_sommaire) or matches(body, kw_corps)):
+                    continue
+            else:
+                if not matches(sommaire + " " + body, config.JADE_KEYWORDS):
+                    continue
+            cid = r.findtext(".//ID")
+            path = "juri" if fonds == "CASS" else "ceta"
+            items.append(dict(id=f"{fonds.lower()}:{cid}", source="Cour de cassation" if fonds == "CASS" else "Juridiction administrative",
+                              category=config.JURISPRUDENCE,
+                              title=(r.findtext(".//TITRE") or cid).strip(),
+                              url=f"https://www.legifrance.gouv.fr/{path}/id/{cid}", date=d,
+                              text=(("Sommaire : " + sommaire + "\n") if sommaire else "") + body[:12000]))
+    return items
+
+
+def fetch_cass(state: dict) -> list[dict]:
+    return _dila_archives("CASS", state, "cass_last_archive", 15, lambda b: _parse_juri_archive(b, "CASS"))
+
+
+def fetch_jade(state: dict) -> list[dict]:
+    return _dila_archives("JADE", state, "jade_last_archive", 15, lambda b: _parse_juri_archive(b, "JADE"))
 
 
 # ---------------------------------------------------------------- INRS (pas de RSS)
