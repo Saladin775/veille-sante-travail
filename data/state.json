@@ -1,6 +1,6 @@
 {
  "jorf_last_archive": "JORF_20261220-003147.tar.gz",
- "last_run": "2026-12-20T05:27:40+00:00",
+ "last_run": "2026-12-21T05:52:41+00:00",
  "report": {
   "anses": "ERREUR : réponse non RSS (probablement une page anti-robot)",
   "spf-maladies-travail": "5 lus, 0 nouveaux",
@@ -9,12 +9,14 @@
   "spf-agents-physiques": "0 lus, 0 nouveaux",
   "spf-chimiques": "1 lus, 0 nouveaux",
   "spf-amiante": "5 lus, 0 nouveaux",
-  "pubmed": "5 lus, 0 nouveaux",
-  "jorf": "1 lus, 1 nouveaux",
-  "euosha": "6 lus, 6 nouveaux",
+  "pubmed": "3 lus, 2 nouveaux",
+  "jorf": "ERREUR : ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+  "euosha": "6 lus, 0 nouveaux",
   "inrs": "8 lus, 0 nouveaux",
   "judilibre": "ERREUR : clé PISTE absente (JUDILIBRE_KEY_ID) : source désactivée",
-  "résumés": "7 nouveaux"
+  "résumés": "2 nouveaux"
  },
- "alerts": []
+ "alerts": [
+  "Source en erreur : jorf"
+ ]
 }

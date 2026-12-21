@@ -1,5 +1,29 @@
 [
  {
+  "id": "pubmed:43218135",
+  "source": "PubMed · Occup Environ Med",
+  "category": "Études et données",
+  "title": "Divergence between cancer prevalence and mortality across US occupations: evidence from NHIS 2004-2018.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43218135/",
+  "date": "2026-12-20",
+  "date_ok": true,
+  "text": "BACKGROUND : Cancer is a leading cause of morbidity and mortality in the USA, yet its distribution across occupational groups remains incompletely characterised. Whether occupational differences in cancer prevalence reflect true disparities in disease burden or are mediated by differential healthcare access and screening is unknown. OBJECTIVES : To evaluate whether occupational differences in cancer prevalence mirror cancer mortality and to examine cancer screening uptake as a potential explanatory mechanism. METHODS : We analysed IPUMS National Health Interview Survey (NHIS) data, 2004-2018. The analytical cohort comprised employed adults with a definitive response to the self-reported cancer history item. Survey-weighted modified Poisson regression estimated adjusted prevalence ratios (aPRs), with Holm step-down correction for multiple occupational comparisons. RESULTS : Among 262 510 participants, 13 457 (5.1% weighted) reported a prior cancer diagnosis. Cancer prevalence and mortality demonstrated a consistent inverse pattern across occupations. Professional occupations (legal, management, business and financial operations) had a higher prevalence (aPRs 1.16-1.43) but lower or null mortality. Manual occupations (construction and extraction, production, transportation and material moving) had a lower prevalence (aPRs 0.75-0.91) yet markedly higher mortality (aPRs 1.40-1.48), accompanied by consistently lower screening uptake across all four examined modalities. CONCLUSION : Occupational differences in cancer prevalence did not consistently parallel mortality. Higher prevalence and screening uptake in professional occupations, alongside lower prevalence, lower screening uptake and higher mortality in manual occupations, may reflect differences in detection, survival and other unmeasured factors. Prevalence should be interpreted alongside mortality when assessing occupational cancer burden.",
+  "fetched_at": "2026-12-21T05:52:41+00:00",
+  "summary": "Analyse des données NHIS américaines 2004-2018 (262 510 actifs, 5,1 % déclarant un cancer). Les cadres et professions juridiques ont une prévalence de cancer plus élevée (aPR 1,16-1,43) mais une mortalité moindre ou nulle. Les métiers manuels (BTP, production, transport) ont une prévalence plus faible (aPR 0,75-0,91) mais une mortalité nettement supérieure (aPR 1,40-1,48), avec un moindre recours au dépistage. Pour la pratique : la visite en SPST est une occasion de promouvoir les dépistages organisés auprès des travailleurs manuels."
+ },
+ {
+  "id": "pubmed:43217016",
+  "source": "PubMed · Am J Ind Med",
+  "category": "Études et données",
+  "title": "Recorded Incident to Death Latency Among United States Firefighter Fatalities From 1990 Through 2023.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/43217016/",
+  "date": "2026-12-20",
+  "date_ok": true,
+  "text": "BACKGROUND : US firefighter fatality surveillance captures deaths occurring on the incident date and deaths occurring later after an on-duty injury or illness. National patterns of incident-to-death latency have not been characterized across fatality mechanisms. METHODS : This retrospective secondary analysis used public US Fire Administration records for deaths from 1990 through 2023. Latency was calendar days from incident to death, categorized as same day, 1-7, 8-30, 31-365, or > 365 days. Modified Poisson models with incident-clustered robust standard errors estimated adjusted prevalence ratios (aPRs) for any delayed death (> 0 days) and extended delayed death (> 30 days) among fatal cases. RESULTS : Among 3800 fatalities with valid intervals, 891 (23.4%; 95% confidence interval [CI], 22.1%-24.8%) occurred after the incident date and 178 (4.7%) occurred > 30 days later. Delayed deaths comprised 25.8% of 1620 cardiovascular/cerebrovascular (CVC) fatalities and 99.1% of 111 infectious-disease fatalities. In adjusted analyses of 2004-2023 deaths, older age (aPR per 10 years, 1.08; 95% CI, 1.03-1.14), after-duty cases (aPR, 1.51; 95% CI, 1.21-1.87), CVC nature (aPR, 1.38; 95% CI, 1.11-1.72), and infectious-disease nature (aPR, 3.94; 95% CI, 3.07-5.05) were associated with a greater prevalence of delayed death among fatal cases. CONCLUSIONS : Nearly one-quarter of recorded fatalities occurred after the incident date, but latency reflected distinct processes including short-latency cardiovascular manifestation, acute injury complications, infectious disease, and longer-latency outcomes. Surveillance systems should preserve precise event timing and interpret follow-up needs by mechanism. Findings describe fatal-case composition, not survival or mortality risk among firefighters.",
+  "fetched_at": "2026-12-21T05:52:41+00:00",
+  "summary": "Sur 3 800 décès de pompiers américains (1990-2023), 23,4 % sont survenus après le jour de l'incident et 4,7 % plus de 30 jours après. Ces décès différés représentent 25,8 % des décès cardio/cérébrovasculaires et 99,1 % des décès infectieux. Ils sont associés à l'âge, aux cas survenus après le service et à l'origine infectieuse (aPR 3,94). Pour la pratique : le suivi post-exposition des pompiers doit être prolongé et adapté au mécanisme, notamment cardiovasculaire."
+ },
+ {
   "id": "jorf:JORFTEXT000055297446",
   "source": "Journal officiel",
   "category": "Réglementation",
