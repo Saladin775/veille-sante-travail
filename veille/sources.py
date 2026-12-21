@@ -243,7 +243,15 @@ def fetch_jorf(state: dict) -> list[dict]:
         todo = [a for a in archives if a > last]
     items = []
     for name in todo:
-        items += _parse_jorf_archive(_get(DILA_JORF + name).content)
+        try:
+            items += _parse_jorf_archive(_get(DILA_JORF + name).content)
+        except Exception as e:
+            # Serveur DILA indisponible : on garde ce qui a déjà été lu ; les archives
+            # suivantes seront reprises au prochain passage (état non avancé).
+            if not items and name == todo[0]:
+                raise
+            print(f"- jorf : arrêt sur {name} ({e}), reprise au prochain passage")
+            break
         state["jorf_last_archive"] = name
     return items
 
