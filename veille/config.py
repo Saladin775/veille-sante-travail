@@ -85,7 +85,34 @@ JORF_EXCLUDE = [
 # INRS : pas de flux RSS, on lit la page des actualités
 INRS_URL = "https://www.inrs.fr/actualites.html"
 
-# Cour de cassation (Judilibre, via PISTE). Activé seulement si la clé est fournie.
+# Jurisprudence : archives open data de la DILA (sans clé).
+JURI_MAX_AGE_DAYS = 90  # les archives contiennent parfois des décisions anciennes ajoutées tardivement
+_SST = [
+    "médecin du travail", "médecins du travail", "médecine du travail", "santé au travail",
+    "service de prévention et de santé au travail", "inaptitude", "inapte", "visite de reprise",
+    "accident du travail", "maladie professionnelle", "faute inexcusable", "obligation de sécurité",
+    "harcèlement moral", "harcèlement sexuel", "risques psychosociaux", "épuisement professionnel",
+    "amiante", "préjudice d'anxiété", "risques professionnels", "conditions de travail",
+    "état de santé", "handicap",
+]
+# Chambre de la Cour de cassation -> (mots-clés cherchés dans le sommaire, mots-clés cherchés dans l'arrêt entier)
+CASS_CHAMBRES = {
+    "CHAMBRE_SOCIALE": (_SST, ["médecin du travail", "médecins du travail", "inaptitude"]),
+    "CHAMBRE_CIVILE_2": (["accident du travail", "maladie professionnelle", "risques professionnels", "amiante"], []),
+    "CHAMBRE_CRIMINELLE": (["accident du travail", "sécurité des travailleurs", "hygiène et sécurité",
+                            "harcèlement moral", "blessures involontaires", "homicide involontaire", "amiante"], []),
+    "ASSEMBLEE_PLENIERE": (_SST, []),
+    "CHAMBRE_MIXTE": (_SST, []),
+}
+JADE_KEYWORDS = [
+    "médecin du travail", "médecins du travail", "médecine du travail", "médecine de prévention",
+    "santé au travail", "service de prévention et de santé au travail", "inaptitude",
+    "maladie professionnelle", "accident de service", "imputabilité au service", "accident du travail",
+    "conseil médical", "comité médical", "harcèlement moral", "risques psychosociaux", "amiante",
+    "inspection du travail", "obligation de sécurité",
+]
+
+# Cour de cassation (Judilibre, via PISTE) : remplacé par les archives DILA ci-dessus, non utilisé.
 JUDILIBRE_CHAMBERS = ["soc", "civ2"]  # sociale ; 2e civile (AT/MP, faute inexcusable)
 JUDILIBRE_PUBLICATION = ["b"]          # arrêts publiés au Bulletin uniquement
 JUDILIBRE_CIV2_KEYWORDS = ["accident du travail", "maladie professionnelle", "faute inexcusable", "risques professionnels"]

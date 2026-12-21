@@ -32,7 +32,8 @@ def main() -> None:
              ("jorf", lambda: sources.fetch_jorf(state)),
              ("euosha", sources.fetch_euosha),
              ("inrs", sources.fetch_inrs),
-             ("judilibre", sources.fetch_judilibre)]
+             ("cass", lambda: sources.fetch_cass(state)),
+             ("jade", lambda: sources.fetch_jade(state))]
 
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     for name, job in jobs:
@@ -78,7 +79,7 @@ def main() -> None:
     state["alerts"] = ([f"Résumés en échec : {summarize.last_error} ({pending} items sans résumé)."]
                        if summarize.last_error else [])
     state["alerts"] += [f"Source en erreur : {k}" for k, v in report.items()
-                        if v.startswith("ERREUR") and k not in ("judilibre", "anses")]
+                        if v.startswith("ERREUR") and k != "anses"]
     DATA.parent.mkdir(exist_ok=True)
     DATA.write_text(json.dumps(ordered, ensure_ascii=False, indent=1), encoding="utf-8")
     STATE.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
