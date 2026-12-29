@@ -1,6 +1,6 @@
 {
- "jorf_last_archive": "JORF_20261227-212704.tar.gz",
- "last_run": "2026-12-28T13:55:00+00:00",
+ "jorf_last_archive": "JORF_20261229-010411.tar.gz",
+ "last_run": "2026-12-29T13:18:41+00:00",
  "report": {
   "anses": "ERREUR : réponse non RSS (probablement une page anti-robot)",
   "spf-maladies-travail": "4 lus, 0 nouveaux",
@@ -9,15 +9,15 @@
   "spf-agents-physiques": "0 lus, 0 nouveaux",
   "spf-chimiques": "1 lus, 0 nouveaux",
   "spf-amiante": "0 lus, 0 nouveaux",
-  "pubmed": "6 lus, 0 nouveaux",
-  "jorf": "4 lus, 0 nouveaux",
+  "pubmed": "10 lus, 5 nouveaux",
+  "jorf": "10 lus, 5 nouveaux",
   "euosha": "6 lus, 0 nouveaux",
   "inrs": "7 lus, 0 nouveaux",
   "cass": "0 lus, 0 nouveaux",
   "jade": "0 lus, 0 nouveaux",
-  "résumés": "0 nouveaux"
+  "résumés": "10 nouveaux"
  },
  "alerts": [],
  "cass_last_archive": "CASS_20261217-214803.tar.gz",
- "jade_last_archive": "JADE_20261226-212654.tar.gz"
+ "jade_last_archive": "JADE_20261228-223934.tar.gz"
 }
