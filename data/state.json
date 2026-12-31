@@ -1,30 +1,23 @@
 {
- "jorf_last_archive": "JORF_20261230-032301.tar.gz",
- "last_run": "2026-12-30T12:33:56+00:00",
+ "jorf_last_archive": "JORF_20261231-051558.tar.gz",
+ "last_run": "2026-12-31T12:52:46+00:00",
  "report": {
   "anses": "ERREUR : réponse non RSS (probablement une page anti-robot)",
-  "spf-maladies-travail": "ERREUR : 403 Client Error: Forbidden for url: https://www.santepubliquefrance.fr/rss/1048",
-  "spf-travailleurs": "ERREUR : 403 Client Error: Forbidden for url: https://www.santepubliquefrance.fr/rss/951",
-  "spf-tms": "ERREUR : 403 Client Error: Forbidden for url: https://www.santepubliquefrance.fr/rss/1049",
-  "spf-agents-physiques": "ERREUR : 403 Client Error: Forbidden for url: https://www.santepubliquefrance.fr/rss/1080",
-  "spf-chimiques": "ERREUR : 403 Client Error: Forbidden for url: https://www.santepubliquefrance.fr/rss/1081",
-  "spf-amiante": "ERREUR : 403 Client Error: Forbidden for url: https://www.santepubliquefrance.fr/rss/1073",
-  "pubmed": "12 lus, 3 nouveaux",
-  "jorf": "13 lus, 8 nouveaux",
+  "spf-maladies-travail": "4 lus, 0 nouveaux",
+  "spf-travailleurs": "4 lus, 3 nouveaux",
+  "spf-tms": "0 lus, 0 nouveaux",
+  "spf-agents-physiques": "0 lus, 0 nouveaux",
+  "spf-chimiques": "4 lus, 0 nouveaux",
+  "spf-amiante": "0 lus, 0 nouveaux",
+  "pubmed": "10 lus, 2 nouveaux",
+  "jorf": "19 lus, 9 nouveaux",
   "euosha": "6 lus, 0 nouveaux",
   "inrs": "7 lus, 0 nouveaux",
   "cass": "0 lus, 0 nouveaux",
   "jade": "0 lus, 0 nouveaux",
-  "résumés": "11 nouveaux"
+  "résumés": "14 nouveaux"
  },
- "alerts": [
-  "Source en erreur : spf-maladies-travail",
-  "Source en erreur : spf-travailleurs",
-  "Source en erreur : spf-tms",
-  "Source en erreur : spf-agents-physiques",
-  "Source en erreur : spf-chimiques",
-  "Source en erreur : spf-amiante"
- ],
+ "alerts": [],
  "cass_last_archive": "CASS_20261217-214803.tar.gz",
- "jade_last_archive": "JADE_20261229-221310.tar.gz"
+ "jade_last_archive": "JADE_20261230-225947.tar.gz"
 }
